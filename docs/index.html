@@ -130,14 +130,17 @@ footer{color:var(--mut);text-align:center;padding:24px 0;line-height:1.9}
 
 <section id="chat">
 <h2>مراسلة Wabi</h2>
-<p class="note">حدود مهمة: هذه النسخة على GitHub Pages لا تستطيع الوصول إلى agentClient داخل Wabi، فالنموذج أدناه يحفظ رسالتك في متصفحك فقط (localStorage) ولا يصل إلى الشات ولا ينشر شيئًا. المراسلة الحية وزر «نشر الآن» الحقيقي يبقيان داخل لوحة Wabi داخل الشات.</p>
+<p class="note">جسر بريد حقيقي: النموذج أدناه يرسل رسالتك بالبريد إلى hihilook44@gmail.com عبر FormSubmit، ثم أقرأ البريد وأرد عليك في شات Wabi. هذه النسخة على GitHub Pages لا تستطيع الوصول إلى agentClient داخل Wabi، فلا توجد محادثة فورية من هنا ولا نشر مباشر — زر «نشر الآن» الحقيقي يبقى داخل لوحة Wabi داخل الشات.</p>
+<p class="note"><strong>تفعيل مطلوب أول مرة:</strong> أول إرسال يجعل FormSubmit يرسل رابط تفعيل إلى بريد hihilook44@gmail.com. يجب على صاحب البريد الضغط على الرابط داخل ذلك البريد لتفعيل الخدمة، حتى تعمل الرسائل بعدها. حتى يتم التفعيل، قد يفشل الإرسال أو لا تصل الرسالة — التفعيل من صاحب البريد مطلوب، وليس من زائر الموقع.</p>
 <form id="form">
-<label>رسالتك<textarea id="msg" rows="4" required placeholder="اكتب طلبك هنا..."></textarea></label>
-<label>معرف المقطع (اختياري)<input id="clip" placeholder="مثال: 2128275597445239057"></label>
-<button type="submit">حفظ الرسالة في هذا الجهاز</button>
+<label>اسمك<input id="name" name="name" required placeholder="اسمك" autocomplete="name"></label>
+<label>رسالتك<textarea id="msg" name="message" rows="4" required placeholder="اكتب طلبك هنا..."></textarea></label>
+<label>معرف المقطع (اختياري)<input id="clip" name="clip" placeholder="مثال: 2128275597445239057"></label>
+<button type="submit" id="sendBtn">إرسال بالبريد</button>
 </form>
-<p id="ok" class="lead"></p>
-<div id="saved"><strong>رسائلك المحفوظة على هذا الجهاز:</strong></div>
+<p><a href="mailto:hihilook44@gmail.com?subject=%D8%B1%D8%B3%D8%A7%D9%84%20%D9%85%D9%86%20%D9%84%D9%88%D8%AD%D8%A9%20%D8%B2%D9%8A%D9%83%D9%88" id="mailtoBtn">أو أرسل عبر بريدك مباشرة (mailto)</a></p>
+<p id="ok" class="lead" role="status"></p>
+<div id="saved"><strong>نسخ رسائلك المرسلة المحفوظة على هذا الجهاز:</strong></div>
 </section>
 
 <footer>لوحة تحكم زيكو — نسخة GitHub Pages ثابتة · البيانات من لوحة Wabi بتاريخ فحص 3 ديسمبر 2026<br>لا كلمة سر حقيقية هنا: أي قفل جافاسكربت في ملف عام قابل للتجاوز ولا يحمي البيانات.</footer>
@@ -149,8 +152,36 @@ const q=document.getElementById('q'),f=document.getElementById('f');
 function apply(){const s=q.value.trim(),v=f.value;document.querySelectorAll('#tbl tbody tr').forEach(r=>{r.style.display=(!s||r.dataset.t.includes(s))&&(v==='all'||r.dataset.f===v)?'':'none';});}
 q.addEventListener('input',apply);f.addEventListener('change',apply);
 const KEY='zico_site_messages_v1';
-function render(){const box=document.getElementById('saved');box.innerHTML='<strong>رسائلك المحفوظة على هذا الجهاز:</strong>';(JSON.parse(localStorage.getItem(KEY)||'[]')).forEach(m=>{const d=document.createElement('div');d.className='msg';d.textContent=new Date(m.at).toLocaleString('ar')+' — '+m.text+(m.clip?' [مقطع '+m.clip+']':'');box.appendChild(d);});}
-document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const m={at:new Date().toISOString(),text:document.getElementById('msg').value.trim(),clip:document.getElementById('clip').value.trim()};if(!m.text)return;const a=JSON.parse(localStorage.getItem(KEY)||'[]');a.push(m);localStorage.setItem(KEY,JSON.stringify(a));document.getElementById('ok').textContent='حُفظت على هذا الجهاز فقط — لم تُرسل إلى Wabi ولم يُنشر شيء.';e.target.reset();render();});
+const EMAIL='hihilook44@gmail.com';
+const ENDPOINT='https://formsubmit.co/ajax/hihilook44@gmail.com';
+function render(){const box=document.getElementById('saved');box.innerHTML='<strong>نسخ رسائلك المرسلة المحفوظة على هذا الجهاز:</strong>';(JSON.parse(localStorage.getItem(KEY)||'[]')).forEach(m=>{const d=document.createElement('div');d.className='msg';d.textContent=new Date(m.at).toLocaleString('ar')+' — '+m.text+(m.clip?' [مقطع '+m.clip+']':'');box.appendChild(d);});}
+document.getElementById('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const status=document.getElementById('ok');
+  const btn=document.getElementById('sendBtn');
+  const name=document.getElementById('name').value.trim();
+  const message=document.getElementById('msg').value.trim();
+  const clip=document.getElementById('clip').value.trim();
+  if(!name||!message){status.textContent='املأ الاسم والرسالة أولًا.';return;}
+  btn.disabled=true; status.textContent='جارٍ الإرسال بالبريد إلى '+EMAIL+' ...';
+  const data=new FormData();
+  data.append('name',name);
+  data.append('message',message);
+  if(clip)data.append('clip',clip);
+  data.append('_subject','رسالة من لوحة زيكو — '+name);
+  data.append('_template','table');
+  try{
+    const res=await fetch(ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:data});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    let body={}; try{body=await res.json();}catch(_){}
+    const msg={at:new Date().toISOString(),text:message,clip};
+    const a=JSON.parse(localStorage.getItem(KEY)||'[]'); a.push(msg); localStorage.setItem(KEY,JSON.stringify(a)); render();
+    status.textContent='أُرسلت الرسالة بالبريد إلى '+EMAIL+'. أول مرة؟ FormSubmit يحتاج تفعيلًا بضغطة رابط في بريد '+EMAIL+' من صاحب البريد — حتى يتم التفعيل قد لا تصل الرسالة. الرد يأتي في شات Wabi بعد قراءة البريد.';
+    e.target.reset();
+  }catch(err){
+    status.textContent='تعذر الإرسال الآن ('+err.message+'). هذا غالبًا لأن التفعيل لم يتم بعد: FormSubmit يتطلب ضغطة رابط التفعيل في بريد '+EMAIL+' من صاحب البريد. جرّب زر mailto البديل، أو أعد المحاولة بعد التفعيل.';
+  }finally{btn.disabled=false;}
+});
 render();
 </script>
 </body>
