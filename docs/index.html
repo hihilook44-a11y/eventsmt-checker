@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تحكم زيكو — Mt Fivem</title>
+<style>
+:root{--bg:#07090c;--panel:#10141a;--panel2:#161c24;--gold:#f5b942;--gold2:#ffd97a;--txt:#f2f4f7;--mut:#9aa7b5;--line:#232c38;--ok:#3ddc84;--warn:#ffb020;--bad:#ff6b6b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#2a2110 0%,transparent 60%),linear-gradient(180deg,#0a0d11,#07090c);color:var(--txt);min-height:100vh}
+a{color:var(--gold2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
+header.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between;border:1px solid var(--line);background:linear-gradient(135deg,#151a21,#0d1015);border-radius:22px;padding:22px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+h1{margin:0;font-size:clamp(28px,5vw,44px);line-height:1.15;color:var(--gold2)}
+.sub{color:var(--mut);margin-top:8px;line-height:1.8}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid #4a3a12;background:#1a160a;color:var(--gold2);border-radius:999px;padding:8px 14px;font-size:14px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+nav a{border:1px solid var(--line);background:var(--panel);color:var(--txt);padding:11px 18px;border-radius:999px}
+nav a:hover{border-color:var(--gold);text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat b{display:block;font-size:30px;color:var(--gold2)} .stat span{color:var(--mut);font-size:14px}
+section{background:rgba(16,20,26,.86);border:1px solid var(--line);border-radius:22px;padding:22px;margin:18px 0}
+h2{margin:0 0 8px;font-size:26px;color:var(--gold2)} .lead{color:var(--mut);line-height:1.9;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:16px}
+.card h3{margin:0 0 10px;font-size:18px;line-height:1.5;min-height:54px}
+.meta{color:var(--mut);font-size:13px;line-height:1.9}
+.pill{display:inline-block;border-radius:999px;padding:4px 10px;font-size:12px;border:1px solid var(--line);background:#0c0f13;color:var(--gold2)}
+.pill.ok{color:var(--ok);border-color:#14532d}.pill.warn{color:var(--warn);border-color:#5b4300}.pill.bad{color:var(--bad);border-color:#5b1a1a}
+.btn{display:inline-block;margin-top:12px;background:linear-gradient(135deg,var(--gold),#d99a1f);color:#171106;font-weight:800;border-radius:12px;padding:10px 16px}
+.btn:hover{text-decoration:none;filter:brightness(1.07)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+input,select,textarea{width:100%;background:#0c1015;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}
+.controls>*{flex:1 1 220px}
+table{width:100%;border-collapse:collapse;font-size:14px} th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:right;vertical-align:top} th{color:var(--gold2)}
+.reason{color:#ffd9a0;line-height:1.7;font-size:13px}
+.note{border:1px solid #4a3a12;background:#171207;border-radius:16px;padding:14px 16px;line-height:1.9;color:#ffe9b0}
+form{display:grid;gap:12px} label{color:var(--mut);font-size:14px}
+button{background:linear-gradient(135deg,var(--gold),#d99a1f);border:0;color:#171106;font-weight:800;border-radius:12px;padding:12px 20px;cursor:pointer;font:inherit}
+#saved{background:#0c1015;border:1px dashed var(--line);border-radius:14px;padding:12px;display:grid;gap:8px}
+.msg{border-bottom:1px solid var(--line);padding:8px 0;color:#dbe4ef}
+footer{color:var(--mut);text-align:center;padding:24px 0;line-height:1.9}
+@media(max-width:640px){.card h3{min-height:0}table{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div>
+<h1>لوحة تحكم زيكو</h1>
+<div class="sub">قناة Mt Fivem- زيكو · Zernio mt_zico · نسخة موقع مستقلة من اللوحة داخل Wabi<br>آخر تحديث للبيانات: فحص 16:00 UTC يوم 3 ديسمبر 2026</div>
+</div>
+<span class="badge"><span class="dot"></span> بيانات ثابتة من Zernio — تُحدَّث من الشات</span>
+</header>
+<nav>
+<a href="#posts">المنشورات</a><a href="#rejected">المقاطع المرفوضة (16)</a><a href="#automation">الأتمتة</a><a href="#template">قالب الوصف</a><a href="#chat">مراسلة</a>
+</nav>
+<div class="stats">
+<div class="stat"><b>9,547</b><span>مشاهدات مثبتة في أحدث 6 منشورات</span></div>
+<div class="stat"><b>16</b><span>مقاطع مرفوضة / غير منشورة من 2 ديسمبر</span></div>
+<div class="stat"><b>956</b><span>منتظرة في الطابور</span></div>
+<div class="stat"><b>269</b><span>مشترك · الهدف 100,000</span></div>
+</div>
+
+<section id="posts">
+<h2>أحدث المنشورات</h2>
+<p class="lead">روابط يوتيوب الحقيقية المثبتة من Zernio. الحالة «قيد المزامنة» تعني أن Zernio سجّله منشورًا لكن YouTube لم يعرض أرقامًا بعد وقت الفحص.</p>
+<div class="grid">
+<article class="card"><h3>انحش يا انتوني نصيحه الرجال ناويك</h3><div class="meta">3 ديسمبر 13:56 UTC · شورت<br>المصدر: 2128250964645978198</div><span class="pill warn">قيد المزامنة</span><br><a class="btn" href="https://www.youtube.com/watch?v=-Q9DyXppXNU" target="_blank" rel="noopener">فتح على يوتيوب</a></article>
+<article class="card"><h3>🚨🚨🚨🚨فلاديمير قص اللون الأخضر ونقص الوقت</h3><div class="meta">3 ديسمبر 07:59 UTC · شورت · 47 ث<br>1,644 مشاهدة · 120 إعجابًا · المصدر: 2128277092408369242</div><span class="pill ok">منشور</span><br><a class="btn" href="https://www.youtube.com/watch?v=Rzsaf-ThvOs" target="_blank" rel="noopener">فتح على يوتيوب</a></article>
+<article class="card"><h3>تجميع أحداث MT</h3><div class="meta">3 ديسمبر 03:22 UTC · تجميعي · 637 ث (10:37)<br>19 مشاهدة · 24 مصدرًا</div><span class="pill ok">منشور</span><br><a class="btn" href="https://www.youtube.com/watch?v=MOGnmwhTLQE" target="_blank" rel="noopener">فتح على يوتيوب</a></article>
+<article class="card"><h3>تجهيز فلاديمير لمقابلة وزير العدل 😂😂</h3><div class="meta">3 ديسمبر 00:16 UTC · شورت · 47 ث<br>1,086 مشاهدة · 59 إعجابًا · المصدر: 2128233426905891079</div><span class="pill ok">منشور</span><br><a class="btn" href="https://www.youtube.com/watch?v=95wOtaNILeY" target="_blank" rel="noopener">فتح على يوتيوب</a></article>
+<article class="card"><h3>وزير العدل يذكر بأن سيأتي في قسم الشرطة عتاد جديد</h3><div class="meta">2 ديسمبر 22:18 UTC · شورت<br>2,700 مشاهدة</div><span class="pill ok">منشور</span><br><a class="btn" href="https://www.youtube.com/watch?v=5C_TNEte9vM" target="_blank" rel="noopener">فتح على يوتيوب</a></article>
+<article class="card"><h3>وزير العدل اخبر قطاع lAA بأن يبلغون السوات أن لديهم اجتماع معه اليوم</h3><div class="meta">2 ديسمبر 19:17 UTC · شورت<br>4,098 مشاهدة</div><span class="pill ok">منشور</span><br><a class="btn" href="https://www.youtube.com/watch?v=TM1w0JgdW4E" target="_blank" rel="noopener">فتح على يوتيوب</a></article>
+</div>
+</section>
+
+<section id="rejected">
+<h2>المقاطع المرفوضة / غير المنشورة (16)</h2>
+<p class="lead">مقاطع من 2 ديسمبر لم تدخل نافذة النشر قبل انتهاء 24 ساعة. العمر محسوب حتى فحص 16:00 UTC يوم 3 ديسمبر. 15 داخل 24 ساعة وقت الفحص، و1 تجاوزت.</p>
+<div class="controls">
+<input id="q" type="search" placeholder="بحث بالعنوان أو المعرف...">
+<select id="f"><option value="all">الكل (16)</option><option value="inside24">داخل 24 ساعة (15)</option><option value="over24">تجاوز 24 ساعة (1)</option></select>
+</div>
+<div style="overflow:auto"><table id="tbl"><thead><tr><th>المقطع</th><th>وقت X (UTC)</th><th>العمر عند الفحص</th><th>سبب الرفض</th><th>رابط X</th></tr></thead><tbody>
+<tr data-f="inside24" data-t="تبقى 22 ساعه على تفجير برج الراديو 2128275597445239057"><td>تبقى 22 ساعه على تفجير برج الراديو</td><td>2 ديسمبر 23:50</td><td data-posted="2026-12-02T23:50:00Z"></td><td class="reason">لم تدخل نافذة النشر / بانتظار فحص صوت آلي (low_risk أو silent فقط)</td><td><a href="https://x.com/__eventsMT/status/2128275597445239057" target="_blank" rel="noopener">فتح في X</a></td></tr>
+<tr data-f="inside24" data-t="تم ايجاد سيفورات على برج الراديو 2128273505628414227"><td>تم ايجاد سيفورات على برج الراديو😨</td><td>2 ديسمبر 23:41</td><td data-posted="2026-12-02T23:41:00Z"></td><td class="reason">لم تدخل نافذة النشر / بانتظار فحص صوت آلي (low_risk أو silent فقط)</td><td><a href="https://x.com/__eventsMT/status/2128273505628414227" target="_blank" rel="noopener">فتح في X</a></td></tr>
+<tr data-f="inside24" data-t="تم ايجاد مكان انتوني وهو مكان التهكير 2128268852756648037"><td>تم ايجاد مكان انتوني وهو مكان التهكير</td><td>2 ديسمبر 23:23</td><td data-posted="2026-12-02T23:23:00Z"></td><td class="reason">لم تدخل نافذة النشر / بانتظار فحص صوت آلي (low_risk أو silent فقط)</td><td><a href="https://x.com/__eventsMT/status/2128268852756648037" target="_blank" rel="noopener">فتح في X</a></td></tr>
+<tr data-f="inside24" data-t="تم الدخول إلى الموقع 2128267324461551998"><td>تم الدخول إلى الموقع</td><td>2 ديسمبر 23:17</td><td data-posted="2026-12-02T23:17:00Z"></td><td class="reason">لم تدخل نافذة النشر / بانتظار فحص صوت آلي (low_risk أو silent فقط)</td><td><a href="https://x.com/__eventsMT/status/2128267324461551998" target="_blank" rel="noopener">فتح في X</a></td></tr>
+<tr data-f="inside24" data-t="وصوول مدرعات السوات 2128256117566255109"><td>وصوول مدرعات السوات🥶🥶🥶</td><td>2 ديسمبر 22:32</td><td data-posted="2026-12-02T22:32:00Z"></td><td class="reason">لم تدخل نافذة النشر / بانتظار فحص صوت آلي (low_risk أو silent فقط)</td><td><a href="https://x.com/__eventsMT/status/2128256117566255109" target="_blank" rel="noopener">فتح في X</a></td></tr>
+<tr data-f="inside24" data-t="اجتماع فلاديمير مع وزير العدل 2128247715650052576"><td>اجتماع فلاديمير مع وزير العدل</td><td>2 ديسمبر 21:59</td><td data-posted="2026-12-02T21:59:00Z"></td><td class="reason">لم تدخل نافذة النشر / بانتظار فحص صوت آلي (low_risk أو silent فقط)</td><td><a href="https://x.com/__eventsMT/status/2128247715650052576" target="_blank" rel="noopener">فتح في X</a></td></tr>
+<tr data-f="inside24" data-t="الكليب الايقوووني 2128245777608884674"><td>الكليب الايقوووني هههههههههههههههههه</td><td>2 ديسمبر 21:51</td><td data-posted="2026-12-02T21:51:00Z"></td><td class="reason">لم تدخل نافذة النشر / بانتظار فحص صوت آلي (low_risk أو silent فقط)</td><td><a href="https://x.com/__eventsMT/status/2128245777608884674" target="_blank" rel="noopener">فتح في X</a></td></tr>
+<tr data-f="inside24" data-t="تم استهداف احد ابراج الراديو 2128245671920804083"><td>تم استهداف احد ابراج الراديو تور بالسيفورات</td><td>2 ديسمبر 21:51</td><td data-posted="2026-12-02T21:51:00Z"></td><td class="reason">لم تدخل نافذة النشر / بانتظار فحص صوت آلي (low_risk أو silent فقط)</td><td><a href="https://x.com/__eventsMT/status/2128245671920804083" target="_blank" rel="noopener">فتح في X</a></td></tr>
+<tr data-f="inside24" data-t="انتوني يقوم تسليم ابو كيان 2128241694508531753"><td>انتوني يقوم تسليم ابو كيان و بروف العديد من السيفورات</td><td>2 ديسمبر 21:35</td><td data-posted="2026-12-02T21:35:00Z"></td><td class="reason">لم تدخل نافذة النشر / بانتظار فحص صوت آلي (low_risk أو silent فقط)</td><td><a href="https://x.com/__eventsMT/status/2128241694508531753" target="_blank" rel="noopener">فتح في X</a></td></tr>
+<tr data-f="inside24" data-t="فلاديمير يطلب من حوما كفاله مليون 2128236363564937622"><td>فلاديمير يطلب من حوما كفاله قدرها مليون!</td><td>2 ديسمبر 21:14</td><td data-posted="2026-12-02T21:14:00Z"></td><td class="reason">لم تدخل نافذة النشر / بانتظار فحص صوت آلي (low_risk أو silent فقط)</td><td><a href="https://x.com/__eventsMT/status/2128236363564937622" target="_blank" rel="noopener">فتح في X</a></td></tr>
+<tr data-f="inside24" data-t="فلاديمير يخبر حوما كفالة 2128235595549773875"><td>فلاديمير يخبر حوما بأن عليك كفالة</td><td>2 ديسمبر 21:11</td><td data-posted="2026-12-02T21:11:00Z"></td><td class="reason">لم تدخل نافذة النشر / بانتظار فحص صوت آلي (low_risk أو silent فقط)</td><td><a href="https://x.com/__eventsMT/status/2128235595549773875" target="_blank" rel="noopener">فتح في X</a></td></tr>
+<tr data-f="inside24" data-t="دارك شات 2128234329625280861"><td>تم اضافة تطبيق دارك شات في السيرفر</td><td>2 ديسمبر 21:06</td><td data-posted="2026-12-02T21:06:00Z"></td><td class="reason">لم تدخل نافذة النشر / بانتظار فحص صوت آلي (low_risk أو silent فقط)</td><td><a href="https://x.com/__eventsMT/status/2128234329625280861" target="_blank" rel="noopener">فتح في X</a></td></tr>
+<tr data-f="inside24" data-t="سبحان الله مغير الاحوال 2128231715793465702"><td>سبحان الله مغير الاحوال</td><td>2 ديسمبر 20:55</td><td data-posted="2026-12-02T20:55:00Z"></td><td class="reason">لم تدخل نافذة النشر / بانتظار فحص صوت آلي (low_risk أو silent فقط)</td><td><a href="https://x.com/__eventsMT/status/2128231715793465702" target="_blank" rel="noopener">فتح في X</a></td></tr>
+<tr data-f="inside24" data-t="معداتنا دايم احسن 2128219757455274029"><td>معداتنا دايم احس منا😂</td><td>2 ديسمبر 20:08</td><td data-posted="2026-12-02T20:08:00Z"></td><td class="reason">لم تدخل نافذة النشر / بانتظار فحص صوت آلي (low_risk أو silent فقط)</td><td><a href="https://x.com/__eventsMT/status/2128219757455274029" target="_blank" rel="noopener">فتح في X</a></td></tr>
+<tr data-f="inside24" data-t="2128218568655618285"><td>😂</td><td>2 ديسمبر 20:03</td><td data-posted="2026-12-02T20:03:00Z"></td><td class="reason">لم تدخل نافذة النشر / بانتظار فحص صوت آلي (low_risk أو silent فقط)</td><td><a href="https://x.com/__eventsMT/status/2128218568655618285" target="_blank" rel="noopener">فتح في X</a></td></tr>
+<tr data-f="over24" data-t="25 شخص تم قبوله قطاع lAA 2128129781870809355"><td>25 شخص تم قبوله بشكل رسمي لقطاع lAA</td><td>2 ديسمبر 14:10</td><td data-posted="2026-12-02T14:10:00Z"></td><td class="reason">حداثة: تجاوز 24 ساعة — لا يُنشر حسب القاعدة (نافذة نشر/فحص صوت/حداثة)</td><td><a href="https://x.com/__eventsMT/status/2128129781870809355" target="_blank" rel="noopener">فتح في X</a></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="automation">
+<h2>حالة الأتمتة</h2>
+<div style="overflow:auto"><table><tbody>
+<tr><th>آخر فحص مصدر</th><td>13:48 UTC يوم 3 ديسمبر — تشغيل ناجح</td></tr>
+<tr><th>آخر تجميعي</th><td>03:22 UTC يوم 3 ديسمبر — منشور 637 ثانية</td></tr>
+<tr><th>المنتظرة</th><td>956 مرشحًا، 24 جديدًا عند فحص 16:00</td></tr>
+<tr><th>المشتركون</th><td>269 / الهدف 100,000</td></tr>
+<tr><th>حارس الإرسال</th><td>unresolved_dispatch من 25 نوفمبر — لم يُعاد الإرسال دون فحص، لمنع التكرار</td></tr>
+<tr><th>ملخص 3 ساعات</th><td>آخر ملخص 16:05 UTC · التالي 19:05 UTC: منشورات اليوم 4، مشاهدات مثبتة 2,749، مقاطع أمس غير المنشورة 16</td></tr>
+</tbody></table></div>
+<p class="lead">تنبيه: نجاح تشغيل GitHub وحده ليس إثبات نشر. الانتظام الساعي الكامل لم يثبت بعد — آخر مصدر كان 13:48 ولم يظهر تشغيل جديد حتى 16:33.</p>
+</section>
+
+<section id="template">
+<h2>قالب الوصف الحالي</h2>
+<p class="lead">العنوان: {نص} | أحداث MT</p>
+<div class="note"><pre style="white-space:pre-wrap;margin:0;font:inherit">{نص المصدر}
+
+المصدر: {رابط X}
+
+#fivem #Mtfivem</pre></div>
+<p class="lead">للتجميعي: قائمة المصادر — 24 رابط X مرفقة في الوصف.</p>
+</section>
+
+<section id="chat">
+<h2>مراسلة Wabi</h2>
+<p class="note">حدود مهمة: هذه النسخة على GitHub Pages لا تستطيع الوصول إلى agentClient داخل Wabi، فالنموذج أدناه يحفظ رسالتك في متصفحك فقط (localStorage) ولا يصل إلى الشات ولا ينشر شيئًا. المراسلة الحية وزر «نشر الآن» الحقيقي يبقيان داخل لوحة Wabi داخل الشات.</p>
+<form id="form">
+<label>رسالتك<textarea id="msg" rows="4" required placeholder="اكتب طلبك هنا..."></textarea></label>
+<label>معرف المقطع (اختياري)<input id="clip" placeholder="مثال: 2128275597445239057"></label>
+<button type="submit">حفظ الرسالة في هذا الجهاز</button>
+</form>
+<p id="ok" class="lead"></p>
+<div id="saved"><strong>رسائلك المحفوظة على هذا الجهاز:</strong></div>
+</section>
+
+<footer>لوحة تحكم زيكو — نسخة GitHub Pages ثابتة · البيانات من لوحة Wabi بتاريخ فحص 3 ديسمبر 2026<br>لا كلمة سر حقيقية هنا: أي قفل جافاسكربت في ملف عام قابل للتجاوز ولا يحمي البيانات.</footer>
+</div>
+<script>
+const CHECK = new Date('2026-12-03T16:00:00Z').getTime();
+document.querySelectorAll('[data-posted]').forEach(el=>{const h=(CHECK-new Date(el.dataset.posted).getTime())/36e5;el.textContent='نحو '+h.toFixed(1)+' ساعة (متبقي '+(24-h>=0?(24-h).toFixed(1)+'h':'تجاوز')+')';});
+const q=document.getElementById('q'),f=document.getElementById('f');
+function apply(){const s=q.value.trim(),v=f.value;document.querySelectorAll('#tbl tbody tr').forEach(r=>{r.style.display=(!s||r.dataset.t.includes(s))&&(v==='all'||r.dataset.f===v)?'':'none';});}
+q.addEventListener('input',apply);f.addEventListener('change',apply);
+const KEY='zico_site_messages_v1';
+function render(){const box=document.getElementById('saved');box.innerHTML='<strong>رسائلك المحفوظة على هذا الجهاز:</strong>';(JSON.parse(localStorage.getItem(KEY)||'[]')).forEach(m=>{const d=document.createElement('div');d.className='msg';d.textContent=new Date(m.at).toLocaleString('ar')+' — '+m.text+(m.clip?' [مقطع '+m.clip+']':'');box.appendChild(d);});}
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const m={at:new Date().toISOString(),text:document.getElementById('msg').value.trim(),clip:document.getElementById('clip').value.trim()};if(!m.text)return;const a=JSON.parse(localStorage.getItem(KEY)||'[]');a.push(m);localStorage.setItem(KEY,JSON.stringify(a));document.getElementById('ok').textContent='حُفظت على هذا الجهاز فقط — لم تُرسل إلى Wabi ولم يُنشر شيء.';e.target.reset();render();});
+render();
+</script>
+</body>
+</html>
