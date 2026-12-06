@@ -36,6 +36,7 @@ jobs:
         run: |
           python -m unittest discover -s private_queue -p 'test_compilation*.py' -v
           python -m unittest discover -s private_queue -p 'test_zernio_*.py' -v
+          python -m unittest discover -s private_queue -p 'test_video_metadata.py' -v
       - name: Compile only when at least ten minutes are audio-cleared
         # This is not classifier-based clearance. No padding, repeated sources,
         # uncertain writes or unsigned audio may enter the compilation.

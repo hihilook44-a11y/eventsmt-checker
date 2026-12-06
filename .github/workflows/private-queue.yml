@@ -73,6 +73,7 @@ jobs:
           python -m unittest discover -s private_queue -p 'test_review_intake.py' -v
           python -m unittest discover -s private_queue -p 'test_fallback_dest.py' -v
           python -m unittest discover -s private_queue -p 'test_zernio_*.py' -v
+          python -m unittest discover -s private_queue -p 'test_video_metadata.py' -v
       - name: Process candidate with signed audio review gate
         # Reviewed exact bytes only; unresolved earlier writes block subsequent posts.
         env:
