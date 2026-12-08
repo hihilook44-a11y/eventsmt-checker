@@ -20,7 +20,7 @@ from automatic_audio import verifier as review_verifier, proofs as audio_proofs
 from music_triage import MODEL_VERSION
 from shorts_render import render_short, SHORTS_FORMAT
 from candidate_recency import newest_first, recent_short
-from video_metadata import title_with_tags, description_with_request
+from video_metadata import title_only, description_with_request
 
 def run_candidate(snapshot,checkpoint,provider,key,data,project=None,account=None,title=None,description='',proof=None,verifier=None):
     pipeline=CandidatePipeline(snapshot,checkpoint,provider,verifier)
@@ -291,7 +291,7 @@ def publish_reviewed(snapshot,checkpoint,provider,item,data,proof,verify,project
     if record.get('project')!=project: raise PipelineError('uploaded project changed')
     text=re.sub(r'https?://\S+','',str(item.get('text') or ''))
     text=' '.join(text.split())
-    title=title_with_tags(text)
+    title=title_only(text)
     description=description_with_request(text, ['المصدر: https://x.com/__eventsMT/status/'+key.split(':')[0]])
     if hasattr(provider,'publish_scheduled'):
         delay=int(os.environ.get('ZERNIO_SCHEDULE_DELAY_MINUTES','5'))

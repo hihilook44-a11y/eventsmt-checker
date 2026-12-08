@@ -59,9 +59,9 @@ class ZernioSchedulingTests(unittest.TestCase):
         self.assertGreaterEqual((scheduled-before).total_seconds(), 299)
         self.assertLessEqual((scheduled-after).total_seconds(), 300)
         self.assertIn('#fivem #Mtfivem', create.call_args.args[3])
-        from video_metadata import REQUESTED_DESCRIPTION, TITLE_TAGS
+        from video_metadata import REQUESTED_DESCRIPTION
         self.assertIn(REQUESTED_DESCRIPTION, create.call_args.args[3])
-        self.assertTrue(create.call_args.args[2].endswith(TITLE_TAGS))
+        self.assertEqual(create.call_args.args[2],'title')
 
     def test_below_safe_delay_never_creates_post(self):
         from unittest.mock import patch

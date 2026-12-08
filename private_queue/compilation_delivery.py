@@ -16,7 +16,7 @@ from secure_scan import read_key,load_snapshot
 from prepare_media import get_media
 from git_checkpoint import encrypted_git_checkpoint
 from zernio_adapter import ZernioProvider,stable_idempotency_key
-from video_metadata import title_with_tags, description_with_request
+from video_metadata import title_only, description_with_request
 
 MIN=600.0
 
@@ -48,7 +48,7 @@ def metadata(items):
         if text and text not in texts: texts.append(text)
     # An extract of actual source descriptions, not invented event claims.
     anchor=(texts[0][:48].strip() if texts else 'أحداث MT')
-    title=title_with_tags('تجميع أحداث MT | '+anchor)
+    title=title_only('تجميع أحداث MT | '+anchor)
     description=description_with_request('تجميع من أحداث MT، بالصوت الأصلي دون إضافة موسيقى.',
         ['المصدر: https://x.com/__eventsMT/status/'+str(i['post_id']) for i in items])
     return title,description,anchor

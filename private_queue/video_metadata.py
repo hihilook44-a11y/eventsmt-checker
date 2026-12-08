@@ -3,7 +3,6 @@ import json
 from pathlib import Path
 
 _CONFIG=json.loads((Path(__file__).resolve().parent/'user_video_metadata.json').read_text(encoding='utf-8'))
-TITLE_TAGS=' '.join(_CONFIG['title_hashtags_original'].split())
 REQUESTED_DESCRIPTION=_CONFIG['description']
 PRESERVED_TAGS='#fivem #Mtfivem'
 
@@ -21,13 +20,11 @@ def _truncate_utf16(s, limit):
     return ''.join(out).rstrip()
 
 
-def title_with_tags(subject):
-    # YouTube title must be one line and <=100 UTF-16 units. Preserve every tag
-    # and the start of the real source title, without attributing absent people.
+def title_only(subject):
+    # Title is the X event text itself, one line, no added hashtags.
+    # YouTube limit is 100 UTF-16 units; truncate only if the source is longer.
     subject=' '.join(str(subject).split()) or 'أحداث MT'
-    budget=100-_utf16_len(TITLE_TAGS)-1
-    if budget<=0: raise ValueError('requested title tags exceed YouTube limit')
-    return _truncate_utf16(subject,budget)+' '+TITLE_TAGS
+    return _truncate_utf16(subject,100)
 
 
 def description_with_request(intro, sources):
